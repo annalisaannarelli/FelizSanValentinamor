@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #14001f;
+
+  /* 💜 Soft lilac envelope */
+  --env: #d8c8ff;
+  --env-dark: #bfa7ff;
+
+  /* Letter paper */
+  --paper: #f9f5ff;
+  --text: #3b0764;
+
+  /* Hearts */
+  --heart: #c10a0a;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, #1f0030, var(--bg));
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: white;
+  overflow: hidden;
+}
+
+.wrap {
+  text-align: center;
+  padding: 24px;
+}
+
+.title {
+  margin-bottom: 20px;
+  font-weight: 800;
+  font-size: 32px;
+}
+
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  background: var(--env);
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+
+/* 💜 Flap */
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--env-dark);
+  clip-path: polygon(0 0, 100% 0, 50% 50%);
+  transform-origin: top;
+  transition: transform 0.6s ease;
+}
+
+/* 💌 Letter */
+.letter {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transform: translateY(100%);   /* 👈 push fully inside */
+  opacity: 0;                   /* 👈 hide it */
+
+  transition: transform 0.6s ease, opacity 0.4s ease;
+}
+
+
+.paper {
+  width: 85%;
+  height: 85%;
+  background: var(--paper);
+  color: var(--text);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+.paper h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.paper p {
+  margin: 6px 0;
+  font-size: 15px;
+}
+
+/* Open state */
+.envelope.open .env-flap {
+  transform: rotateX(160deg);
+}
+
+.envelope.open .letter {
+  transform: translateY(0);
+  opacity: 1;   /* 👈 show when open */
+}
+
+
+/* 💕 Hearts */
+.heart{
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  background: var(--heart);
+  transform: translate(-50%, -50%) rotate(45deg);
+  animation: burst var(--dur, 1.8s) ease-out forwards;
+  z-index: 9999;
+  will-change: transform, opacity;
+}
+
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:14px;
+  height:14px;
+  background: var(--heart);
+  border-radius:50%;
+}
+
+.heart::before{ left:-7px; top:0; }
+.heart::after{ left:0; top:-7px; }
+
+@keyframes burst{
+  0%{
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(45deg) scale(1);
+  }
+  70%{
+    opacity: 1;
+  }
+  100%{
+    opacity: 0;
+    transform:
+      translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      rotate(45deg)
+      scale(0.65);
+  }
+}
